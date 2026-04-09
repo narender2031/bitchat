@@ -6,6 +6,10 @@
 
 A decentralized peer-to-peer messaging app that works over Bluetooth mesh networks. No internet required, no servers, no phone numbers. It's the side-groupchat. 
 
+## Contributing
+
+Contributions welcome! Please open an issue first to discuss what you'd like to change.
+
 ## License
 
 This project is released into the public domain. See the [LICENSE](LICENSE) file for details.

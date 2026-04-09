@@ -4,6 +4,8 @@
 
 bitchat is a decentralized, peer-to-peer messaging application that operates over Bluetooth Low Energy (BLE) mesh networks. It provides ephemeral, encrypted communication without relying on internet infrastructure, making it resilient to network outages and censorship. This whitepaper details the technical architecture, protocols, and privacy mechanisms that enable secure, decentralized communication.
 
+**Version**: 1.1 | **Last Reviewed**: April 2026
+
 ## Table of Contents
 
 1. [Introduction](#introduction)

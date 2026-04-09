@@ -164,3 +164,5 @@ Want to try this on macos: `just run` will set it up and run from source.
 Run `just clean` afterwards to restore things to original state for mobile app building and development.
 
 <!-- Updated: 2026-04-08 - trigger re-index -->
+
+<!-- Updated: 2026-04-09 - trigger v2 re-index -->

@@ -170,3 +170,5 @@ Run `just clean` afterwards to restore things to original state for mobile app b
 <!-- Updated: 2026-04-08 - trigger re-index -->
 
 <!-- Updated: 2026-04-09 - trigger v2 re-index -->
+
+<!-- Scheduler test commit 1: 2026-04-10T06:03:28Z -->

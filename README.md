@@ -30,40 +30,124 @@ This project is released into the public domain. See the [LICENSE](LICENSE) file
 
 ## Setup
 
-### Option 1: Using XcodeGen (Recommended)
+### Prerequisites
 
-1. Install XcodeGen if you haven't already:
-   ```bash
-   brew install xcodegen
-   ```
+- macOS
+  - macOS 13.0+ (Ventura)
+  - Xcode (from the Mac App Store)
+  - Homebrew (for installing developer tools)
+  - XcodeGen (brew install xcodegen)
+  - A Mac with Bluetooth Low Energy
+- iOS
+  - Xcode (latest stable)
+  - Apple Developer account (for code signing)
+  - A physical iPhone or iPad with Bluetooth enabled
+  - Note: The iOS simulator does not support Bluetooth Low Energy; you must run on real hardware.
 
-2. Generate the Xcode project:
-   ```bash
-   cd bitchat
-   xcodegen generate
-   ```
+Bluetooth permissions for both platforms are already defined in project.yml.
 
-3. Open the generated project:
-   ```bash
-   open bitchat.xcodeproj
-   ```
+### Quick Start
 
-### Option 2: Using Swift Package Manager
+1) Clone the repo
 
-1. Open the project in Xcode:
-   ```bash
-   cd bitchat
-   open Package.swift
-   ```
+```bash
+git clone https://github.com/<your-org>/bitchat.git
+cd bitchat
+```
 
-2. Select your target device and run
+2) Run it locally
 
-### Option 3: Manual Xcode Project
+- macOS (fastest path)
+  - Check prerequisites: `just check`
+  - Build and run: `just run`
+  - When you’re done, restore the workspace: `just clean`
 
-1. Open Xcode and create a new iOS/macOS App
-2. Copy all Swift files from the `bitchat` directory into your project
-3. Update Info.plist with Bluetooth permissions
-4. Set deployment target to iOS 16.0 / macOS 13.0
+- iOS (on device)
+  - Generate the Xcode project: `xcodegen generate`
+  - Open the project: `open bitchat.xcodeproj`
+  - In Xcode, set your Development Team for the targets (Signing & Capabilities)
+  - Select a physical device and run the scheme “bitchat (iOS)”
+
+For deeper macOS specifics and tips, see BUILD_MACOS.md.
+
+### macOS local setup
+
+Use the Justfile automation for a clean, repeatable macOS build that leaves the iOS project configuration intact.
+
+- just check: verifies Xcode, XcodeGen, and basic prerequisites
+- just run: generates the project (via XcodeGen), builds the “bitchat (macOS)” scheme, and launches the app
+- just dev-run: quick incremental build + run for iteration
+- just clean: cleans build artifacts and restores any temporary changes
+
+Notes
+- The Justfile applies temporary patches (e.g., hide iOS-only files for a macOS build). These do not alter tracked files permanently and are reverted by just clean.
+- Ensure Bluetooth is enabled on your Mac.
+
+See BUILD_MACOS.md for command details and troubleshooting.
+
+### iOS local setup
+
+1) Generate the Xcode project from project.yml using XcodeGen:
+
+```bash
+xcodegen generate
+```
+
+2) Open the project and configure signing:
+
+```bash
+open bitchat.xcodeproj
+```
+
+- In Xcode, select the targets and set your Development Team under “Signing & Capabilities”
+- Ensure Automatic signing is enabled
+
+3) Select a physical device and run:
+
+- Choose a connected iPhone/iPad
+- Build and run the scheme “bitchat (iOS)”
+
+Notes
+- Bluetooth LE requires real hardware; the simulator won’t work for BLE features.
+- Bluetooth usage permissions and background modes are already defined in project.yml.
+
+### Alternative paths
+
+- Using setup.sh
+  - If you don’t have XcodeGen installed, run `./setup.sh` to generate the project when possible or suggest alternatives.
+- Using Swift Package Manager
+  - You can open Package.swift in Xcode (`open Package.swift`) for exploration. For running the full app, the generated Xcode project is the supported path.
+- Manual Xcode setup
+  - Advanced fallback: create a new Xcode app and add sources from the bitchat directory, configure Info.plist and signing. This is generally unnecessary if you use XcodeGen.
+
+### Project structure overview
+
+- bitchat/
+  - BitchatApp.swift: App entry point
+  - Views/: SwiftUI views
+  - ViewModels/: State and business logic
+  - Services/: Bluetooth mesh, crypto, storage, notifications
+  - Protocols/: Packet and protocol definitions
+  - Utils/: Performance helpers and utilities
+  - Assets.xcassets/: App icons and assets
+  - Info.plist: Platform configuration
+- bitchatShareExtension/: iOS share extension
+- bitchatTests/: Unit tests
+- project.yml: XcodeGen project definition (schemes, targets, permissions)
+- Justfile: macOS build/run automation
+- Package.swift: SPM manifest (for exploration)
+
+### Troubleshooting
+
+- iOS signing errors
+  - Set your Development Team in Xcode for all targets and ensure Automatic signing is enabled.
+  - Confirm you selected a physical device, not a simulator.
+- XcodeGen missing
+  - Install with `brew install xcodegen`, or use `./setup.sh`, or open `Package.swift` for exploration.
+- macOS build artifacts lingering
+  - Run `just clean` to restore the workspace; use `just nuke` if you need a full reset.
+- BLE not working
+  - Ensure Bluetooth is enabled and you’re using real hardware (Mac or iOS device).
 
 ## Usage
 
@@ -162,10 +246,7 @@ The protocol is designed to be platform-agnostic. An Android client can be built
 - Same packet structure and encryption
 - Compatible service/characteristic UUIDs
 
-## MacOS
 
-Want to try this on macos: `just run` will set it up and run from source. 
-Run `just clean` afterwards to restore things to original state for mobile app building and development.
 
 <!-- Updated: 2026-04-08 - trigger re-index -->
 

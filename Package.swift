@@ -19,5 +19,10 @@ let package = Package(
             name: "bitchat",
             path: "bitchat"
         ),
+        .testTarget(
+            name: "bitchatTests",
+            dependencies: ["bitchat"],
+            path: "bitchatTests"
+        ),
     ]
 )
